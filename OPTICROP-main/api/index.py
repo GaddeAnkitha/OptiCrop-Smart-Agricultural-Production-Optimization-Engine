@@ -1,8 +1,12 @@
-import sys
 import os
+import sys
 
-# Add the parent directory (project root) to the Python path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+# Add the project root to Python path
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
-# Import the Flask application instance
 from app import app
+
+# Vercel looks for a variable named "app"
+app = app
